@@ -69,6 +69,24 @@ Catatan:
 
 - `build` di gateway ini adalah validasi runtime (`check`) + unit test (`test`) karena tidak ada proses transpile terpisah.
 
+## 4.1) Docker & GHCR
+
+Build image lokal:
+
+```bash
+docker build -t bidmart-bidding-ws:local .
+```
+
+Run container:
+
+```bash
+docker run --rm -p 8080:8080 \
+  -e CORE_DATABASE_URL=postgres://postgres:password@host.docker.internal:5432/bidmart_core \
+  bidmart-bidding-ws:local
+```
+
+Workflow `.github/workflows/cd-docker.yml` akan push image ke GHCR saat branch `staging` atau `main` di-push, dengan tag branch dan `sha-*`.
+
 ## 5) Subscription Protocol
 
 Klien bisa subscribe melalui query param:
